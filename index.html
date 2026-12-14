@@ -29,13 +29,16 @@
     --cor-suave:  #46564E;
     --cor-borda:  #C9D2CC;
     --cor-acento: #1F5C4A;
+    --gold:   #C2932A;
+    --silver: #8A959D;
+    --bronze: #9A5A2D;
 
     --fonte-nome:   'Archivo', 'Bricolage Grotesque', sans-serif;
     --fonte-titulo: 'Bricolage Grotesque', 'IBM Plex Sans', sans-serif;
     --fonte-texto:  'IBM Plex Sans', system-ui, sans-serif;
 
     --raio: 4px;
-    --medida: 64ch;
+    --medida: 62ch;
   }
 
   *{ box-sizing: border-box; }
@@ -49,28 +52,17 @@
     line-height: 1.6;
     -webkit-font-smoothing: antialiased;
   }
-  img{ display: block; max-width: 100%; height: auto; }
   a{ color: var(--cor-acento); text-underline-offset: 3px; text-decoration-thickness: 1px; }
   a:hover{ color: var(--cor-texto); text-decoration-thickness: 2px; }
   :focus-visible{ outline: 3px solid var(--cor-acento); outline-offset: 3px; }
   ::selection{ background: var(--cor-acento); color: #fff; }
 
   .wrap{ max-width: 1120px; margin: 0 auto; padding: 0 32px; }
-
   h1, h2, h3{ margin: 0; color: var(--cor-texto); text-wrap: balance; }
   h2{
     font-family: var(--fonte-titulo);
     font-size: clamp(30px, 3.4vw, 39px);
-    font-weight: 700;
-    line-height: 1.1;
-    letter-spacing: -0.015em;
-  }
-  h3{
-    font-family: var(--fonte-titulo);
-    font-size: 25px;
-    font-weight: 700;
-    line-height: 1.2;
-    letter-spacing: -0.01em;
+    font-weight: 700; line-height: 1.1; letter-spacing: -0.015em;
   }
   p{ text-wrap: pretty; }
 
@@ -78,12 +70,8 @@
   .topo{
     display: flex; justify-content: space-between; align-items: baseline;
     padding: 24px 0;
-    border-bottom: 1px solid var(--cor-borda);
   }
-  .topo .marca{
-    font-family: var(--fonte-titulo); font-weight: 700; font-size: 18px;
-    color: var(--cor-texto); text-decoration: none;
-  }
+  .topo .marca{ font-family: var(--fonte-titulo); font-weight: 700; font-size: 18px; color: var(--cor-texto); text-decoration: none; }
   .topo nav{ display: flex; gap: 24px; font-size: 15.5px; }
   .topo nav a{ color: var(--cor-suave); text-decoration: none; }
   .topo nav a:hover{ color: var(--cor-acento); text-decoration: underline; }
@@ -91,144 +79,180 @@
   /* ---------- Hero ---------- */
   .hero{
     display: grid;
-    grid-template-columns: 6fr 6fr;
-    gap: 64px;
-    align-items: center;
-    padding: 72px 0 96px;
+    grid-template-columns: 7fr 5fr;
+    gap: 48px;
+    align-items: end;
+    padding: 64px 0 40px;
   }
   .hero h1{
     font-family: var(--fonte-nome);
-    font-size: clamp(44px, 6.2vw, 80px);
+    font-size: clamp(48px, 7.6vw, 96px);
     font-weight: 800;
     font-stretch: 125%;
     font-variation-settings: "wdth" 125;
-    line-height: 0.98;
-    letter-spacing: -0.02em;
+    line-height: 0.95;
+    letter-spacing: -0.025em;
   }
   .cargo{
     font-family: var(--fonte-titulo);
     font-size: clamp(22px, 2.3vw, 27px);
     font-weight: 600;
-    color: var(--cor-suave);
-    margin: 14px 0 24px;
+    color: var(--cor-acento);
+    margin: 16px 0 0;
   }
-  .apoio{ max-width: 44ch; margin: 0 0 12px; }
-  .cert{ margin: 0 0 32px; font-size: 15.5px; color: var(--cor-suave); }
-  .acoes{ display: flex; flex-wrap: wrap; align-items: center; gap: 12px 28px; }
+  .lado p{ margin: 0 0 12px; max-width: 40ch; }
+  .lado .cert{ font-size: 15.5px; margin-bottom: 24px; }
+  .acoes{ display: flex; flex-wrap: wrap; align-items: center; gap: 12px 26px; }
   .botao{
-    display: inline-block;
-    padding: 12px 22px;
-    background: var(--cor-acento);
-    color: #fff;
-    font-weight: 600; font-size: 15.5px;
-    text-decoration: none;
+    display: inline-block; padding: 12px 22px;
+    background: var(--cor-acento); color: #fff;
+    font-weight: 600; font-size: 15.5px; text-decoration: none;
     border-radius: var(--raio);
   }
   .botao:hover{ background: var(--cor-texto); color: #fff; }
   .acoes a:not(.botao){ font-weight: 600; font-size: 15.5px; }
 
-  .hero figure{ margin: 0; }
-  .hero figure img{ border-radius: var(--raio); box-shadow: 0 1px 0 var(--cor-borda); }
-  figcaption{ font-size: 14px; color: var(--cor-suave); margin-top: 10px; line-height: 1.45; }
+  /* ---------- Diagrama do pipeline (assinatura da página) ---------- */
+  .fluxo{ padding: 24px 0 72px; }
+  .pipe{ width: 100%; height: auto; display: block; overflow: visible; }
+  .pipe-v{ display: none; max-width: 380px; margin: 0 auto; }
+  .pipe .li{ fill: none; stroke: var(--cor-borda); stroke-width: 2; }
+  .pipe .pk{ fill: var(--cor-acento); }
+  .pipe .no{ cursor: pointer; outline: none; }
+  .pipe .no rect{ fill: #fff; stroke: var(--cor-texto); stroke-width: 1.5; transition: transform .15s ease-out; }
+  .pipe .n-tit{ font-family: var(--fonte-titulo); font-weight: 700; font-size: 18px; fill: var(--cor-texto); }
+  .pipe .n-sub{ font-family: var(--fonte-texto); font-size: 13.5px; fill: var(--cor-suave); }
+  .pipe .fonte rect{ fill: var(--cor-fundo); stroke: var(--cor-suave); stroke-dasharray: 4 3; }
+  .pipe .fonte .n-tit{ font-family: var(--fonte-texto); font-weight: 500; font-size: 15px; }
+  .pipe .bronze rect{ fill: var(--bronze); stroke: var(--bronze); }
+  .pipe .silver rect{ fill: var(--silver); stroke: var(--silver); }
+  .pipe .gold rect{ fill: var(--gold); stroke: var(--gold); }
+  .pipe .escuro rect{ fill: var(--cor-texto); stroke: var(--cor-texto); }
+  .pipe .bronze text, .pipe .escuro text{ fill: #FBF5EE; }
+  .pipe .silver .n-sub, .pipe .gold .n-sub{ fill: var(--cor-texto); }
+  .pipe .no:hover rect, .pipe .no:focus-visible rect, .pipe .no.ativo rect{
+    stroke: var(--cor-acento); stroke-width: 3;
+  }
+  .pipe .no:focus-visible rect{ stroke-width: 4; }
+  .legenda{
+    min-height: 3.4em;
+    margin: 22px 0 0;
+    max-width: 70ch;
+    font-size: 16.5px;
+  }
+  .legenda b{ font-family: var(--fonte-titulo); }
 
   /* ---------- Seções ---------- */
   section{ border-top: 1px solid var(--cor-borda); }
 
-  .sobre{
-    display: grid;
-    grid-template-columns: 8fr 4fr;
-    gap: 64px;
-    padding: 64px 0;
-  }
-  .sobre h2{ margin-bottom: 20px; }
-  .sobre p{ max-width: var(--medida); margin: 0 0 14px; }
-  .ferramentas h3{ font-family: var(--fonte-texto); font-size: 15.5px; font-weight: 600; color: var(--cor-suave); margin: 6px 0 12px; letter-spacing: 0; }
-  .ferramentas ul{
-    list-style: none; margin: 0; padding: 0;
-    columns: 2; column-gap: 24px;
-    font-size: 15.5px; line-height: 1.9;
-  }
+  .sobre{ display: grid; grid-template-columns: 4fr 8fr; gap: 48px; padding: 64px 0; }
+  .sobre p{ margin: 0 0 14px; max-width: var(--medida); font-size: 19px; line-height: 1.55; }
 
-  /* Projetos */
-  .projetos{ padding: 96px 0 72px; }
-  .projetos > .wrap > h2{ margin-bottom: 48px; }
-
-  .destaque{
-    display: grid;
-    grid-template-columns: 5fr 7fr;
-    gap: 56px;
-    align-items: start;
-    padding-bottom: 72px;
+  /* Projetos: lista que abre ao clicar */
+  .projetos{ padding: 72px 0; }
+  .projetos h2{ margin-bottom: 28px; }
+  .proj{ border-top: 1px solid var(--cor-borda); }
+  .proj:last-of-type{ border-bottom: 1px solid var(--cor-borda); }
+  .proj summary{
+    list-style: none; cursor: pointer;
+    display: grid; grid-template-columns: 120px 1fr 40px; column-gap: 24px; align-items: start;
+    grid-template-areas: "camada titulo sinal" "camada resumo sinal";
+    padding: 26px 8px;
+    border-radius: var(--raio);
   }
-  .destaque > div:first-child{ position: sticky; top: 32px; }
-  .destaque h3{ font-size: 31px; margin-bottom: 14px; }
-  .contexto{ font-size: 15.5px; color: var(--cor-suave); margin: 0 0 8px; }
-  .destaque p, .projeto p{ margin: 0 0 14px; max-width: var(--medida); }
+  .proj summary::-webkit-details-marker{ display: none; }
+  .proj summary:hover{ background: #E7ECE7; }
+  .camada{ grid-area: camada; display: flex; align-items: center; gap: 8px; font-size: 15px; color: var(--cor-suave); padding-top: 8px; }
+  .camada i{ width: 10px; height: 10px; border-radius: 2px; background: var(--c, var(--cor-acento)); flex: none; }
+  .proj h3{
+    font-family: var(--fonte-titulo); font-size: clamp(22px, 2.4vw, 29px);
+    font-weight: 700; line-height: 1.2; letter-spacing: -0.01em;
+  }
+  .proj h3{ grid-area: titulo; }
+  .resumo{ grid-area: resumo; display: block; margin: 6px 0 0; color: var(--cor-suave); max-width: var(--medida); }
+  .sinal{
+    grid-area: sinal; width: 32px; height: 32px; margin-top: 4px; justify-self: end;
+    position: relative;
+  }
+  .sinal::before, .sinal::after{
+    content: ""; position: absolute; left: 8px; right: 8px; top: 15px; height: 2px; background: var(--cor-texto);
+    transition: transform .2s ease-out;
+  }
+  .sinal::after{ transform: rotate(90deg); }
+  .proj[open] .sinal::after{ transform: rotate(0deg); }
+  .detalhe{ padding: 0 8px 30px calc(120px + 24px + 8px); }
+  .detalhe p{ margin: 0 0 14px; max-width: var(--medida); }
   .stack{ font-size: 15.5px; color: var(--cor-suave); }
   .stack b{ color: var(--cor-texto); font-weight: 600; }
   .repo{ font-weight: 600; }
-
-  .galeria{ display: grid; grid-template-columns: 1fr 1fr; gap: 18px; margin: 0; }
-  .galeria figure{ margin: 0; }
-  .galeria .grande{ grid-column: 1 / -1; }
-  .galeria img{ border-radius: var(--raio); background: #fff; }
-  .zoom{ display: block; border-radius: var(--raio); }
-  .zoom:hover img{ outline: 2px solid var(--cor-acento); outline-offset: 2px; }
-
-  .dupla{
-    display: grid; grid-template-columns: 1fr 1fr; gap: 56px;
-    border-top: 1px solid var(--cor-borda);
-    padding-top: 48px;
-  }
-  .projeto h3{ margin-bottom: 12px; }
-
-  .ia{ margin-top: 72px; padding-bottom: 8px; }
-  .ia h3{ font-size: 21px; margin-bottom: 4px; }
-  .ia-lista{ list-style: none; margin: 20px 0 0; padding: 0; }
-  .ia-lista li{
-    display: grid; grid-template-columns: 4fr 8fr; gap: 32px;
-    padding: 22px 0;
-    border-top: 1px solid var(--cor-borda);
-  }
-  .ia-lista p{ margin: 0 0 8px; }
+  .grupo{ font-family: var(--fonte-titulo); font-size: 20px; font-weight: 700; margin: 48px 0 12px; }
 
   /* Trajetória */
-  .trajetoria{ padding: 80px 0; }
-  .trajetoria h2{ margin-bottom: 32px; }
+  .trajetoria{ padding: 72px 0; }
+  .trajetoria h2{ margin-bottom: 28px; }
   .linha{ list-style: none; margin: 0; padding: 0; }
   .linha li{
     display: grid; grid-template-columns: 180px 1fr; gap: 32px;
-    padding: 22px 0;
-    border-top: 1px solid var(--cor-borda);
+    padding: 20px 0; border-top: 1px solid var(--cor-borda);
   }
   .linha time{ color: var(--cor-suave); font-size: 15.5px; padding-top: 2px; font-variant-numeric: tabular-nums; }
-  .linha h3{ font-size: 21px; }
+  .linha h3{ font-family: var(--fonte-titulo); font-size: 21px; font-weight: 700; }
   .linha .org{ color: var(--cor-suave); margin: 2px 0 6px; font-size: 15.5px; }
   .linha p{ margin: 0; max-width: var(--medida); }
 
   /* Contato */
-  .contato{ padding: 72px 0 88px; }
-  .contato h2{ margin-bottom: 12px; }
-  .contato p{ margin: 0 0 24px; }
+  .contato{ padding: 72px 0 88px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: 24px; }
+  .contato p{ margin: 10px 0 0; }
 
   footer{ border-top: 1px solid var(--cor-borda); padding: 24px 0 40px; font-size: 14px; color: var(--cor-suave); }
 
+  /* ---------- Movimento: entrada em ordem de leitura + linhas se desenhando ---------- */
+  @media (prefers-reduced-motion: no-preference){
+    .entra{ animation: entra .5s cubic-bezier(.2,.7,.2,1) both; }
+    .entra.d1{ animation-delay: .08s; } .entra.d2{ animation-delay: .18s; }
+    .entra.d3{ animation-delay: .28s; } .entra.d4{ animation-delay: .38s; }
+    @keyframes entra{ from{ opacity: 0; transform: translateY(14px); } to{ opacity: 1; transform: none; } }
+
+    .pipe .li{ stroke-dasharray: 1200; stroke-dashoffset: 1200; animation: desenha 1.2s .45s ease-out forwards; }
+    @keyframes desenha{ to{ stroke-dashoffset: 0; } }
+    .pipe .nos .no{ animation: entra .45s ease-out both; }
+    .pipe .nos .no:nth-child(n+4){ animation-delay: .55s; }
+    .pipe .nos .no:nth-child(n+5){ animation-delay: .7s; }
+    .pipe .nos .no:nth-child(n+6){ animation-delay: .85s; }
+    .pipe .nos .no:nth-child(n+7){ animation-delay: 1s; }
+    .pipe .nos .no:nth-child(n+8){ animation-delay: 1.15s; }
+    .pipe .pacotes{ opacity: 0; animation: aparece .4s 1.4s forwards; }
+    @keyframes aparece{ to{ opacity: 1; } }
+
+    .proj[open] .detalhe{ animation: abre .25s ease-out; }
+    @keyframes abre{ from{ opacity: 0; transform: translateY(-6px); } to{ opacity: 1; transform: none; } }
+  }
+  @media (prefers-reduced-motion: reduce){
+    .pipe .pacotes{ display: none; }
+  }
+
   /* ---------- Responsivo ---------- */
   @media (max-width: 900px){
-    .hero{ grid-template-columns: 1fr; gap: 40px; padding: 48px 0 64px; }
-    .sobre, .destaque, .dupla{ grid-template-columns: 1fr; gap: 32px; }
-    .destaque > div:first-child{ position: static; }
-    .ia-lista li{ grid-template-columns: 1fr; gap: 6px; }
+    .hero{ grid-template-columns: 1fr; gap: 28px; padding: 40px 0 24px; }
+    .sobre{ grid-template-columns: 1fr; gap: 16px; }
+  }
+  @media (max-width: 720px){
+    .pipe-h{ display: none; }
+    .pipe-v{ display: block; }
+    .legenda{ min-height: 5em; }
+    .proj summary{ grid-template-columns: 1fr 32px; column-gap: 16px; grid-template-areas: "camada sinal" "titulo sinal" "resumo resumo"; }
+    .camada{ padding: 0 0 6px; }
+    .detalhe{ padding: 0 8px 26px; }
   }
   @media (max-width: 600px){
     body{ font-size: 16px; }
     .wrap{ padding: 0 20px; }
     .topo nav{ gap: 16px; }
     .topo nav .opcional{ display: none; }
-    .galeria{ grid-template-columns: 1fr; }
+    .sobre p{ font-size: 17.5px; }
     .linha li{ grid-template-columns: 1fr; gap: 4px; }
-    .projetos{ padding: 64px 0 48px; }
-    .trajetoria, .contato{ padding: 56px 0; }
+    .projetos, .trajetoria{ padding: 56px 0; }
+    .contato{ padding: 56px 0 64px; }
   }
 </style>
 </head>
@@ -247,153 +271,109 @@
   <main>
     <div class="hero">
       <div>
-        <h1>Gabriel<br>Costa</h1>
-        <p class="cargo">Engenheiro de Dados</p>
-        <p class="apoio">
-          Construo e mantenho pipelines de dados em produção no Databricks e na Azure,
-          com Python, PySpark, SQL, dbt e Airflow.
-        </p>
-        <p class="cert">
-          <a href="https://credentials.databricks.com/4d157c11-3813-474a-a180-1f6595d33140" target="_blank" rel="noopener">Databricks Certified Data Engineer Associate</a>
-        </p>
-        <div class="acoes">
+        <h1 class="entra">Gabriel<br>Costa</h1>
+        <p class="cargo entra d1">Engenheiro de Dados</p>
+      </div>
+      <div class="lado">
+        <p class="entra d2">Construo e mantenho pipelines de dados em produção no Databricks e na Azure, com Python, PySpark, SQL, dbt e Airflow.</p>
+        <p class="cert entra d3"><a href="https://credentials.databricks.com/4d157c11-3813-474a-a180-1f6595d33140" target="_blank" rel="noopener">Databricks Certified Data Engineer Associate</a></p>
+        <div class="acoes entra d4">
           <a class="botao" href="#projetos">Ver projetos</a>
           <a href="https://www.linkedin.com/in/gabriel-hds-costa/" target="_blank" rel="noopener">LinkedIn</a>
           <a href="https://github.com/gabrielhdsc" target="_blank" rel="noopener">GitHub</a>
         </div>
       </div>
-      <figure>
-        <a class="zoom" href="img/modelo-estrela.jpg" target="_blank" rel="noopener" aria-label="Abrir imagem em tamanho real"><img src="img/modelo-estrela.jpg" width="1232" height="756"
-             alt="Diagrama do modelo dimensional do projeto Adventure Works: tabelas fato de vendas e compras ligadas às dimensões de cliente, produto, data, território e moeda."></a>
-        <figcaption>Modelo dimensional (Star Schema) do projeto Adventure Works: fatos de vendas e compras ligados a 8 dimensões.</figcaption>
-      </figure>
+    </div>
+
+    <div class="fluxo">
+      <svg class="pipe pipe-h" viewBox="0 0 1040 300" role="group" aria-label="Diagrama do caminho do dado: fontes, ingestão, Bronze, Silver, Gold e Power BI"><defs><path id="rh0" d="M140,55.0 C170,55.0 150,150 180,150 L970.0,150"/><path id="rh1" d="M140,150.0 C170,150.0 150,150 180,150 L970.0,150"/><path id="rh2" d="M140,245.0 C170,245.0 150,150 180,150 L970.0,150"/></defs><g class="linhas"><path class="li" d="M140,55.0 C170,55.0 150,150 180,150"/><path class="li" d="M140,150.0 C170,150.0 150,150 180,150"/><path class="li" d="M140,245.0 C170,245.0 150,150 180,150"/><path class="li" d="M180,150 L900,150"/></g><g class="pacotes" aria-hidden="true"><circle class="pk" r="0"><set attributeName="r" to="5" begin="0.0s"/><animateMotion dur="6.6s" begin="0.0s" repeatCount="indefinite" rotate="0"><mpath href="#rh0"/></animateMotion></circle><circle class="pk" r="0"><set attributeName="r" to="5" begin="2.2s"/><animateMotion dur="6.6s" begin="2.2s" repeatCount="indefinite" rotate="0"><mpath href="#rh0"/></animateMotion></circle><circle class="pk" r="0"><set attributeName="r" to="5" begin="4.4s"/><animateMotion dur="6.6s" begin="4.4s" repeatCount="indefinite" rotate="0"><mpath href="#rh0"/></animateMotion></circle><circle class="pk" r="0"><set attributeName="r" to="5" begin="0.9s"/><animateMotion dur="6.6s" begin="0.9s" repeatCount="indefinite" rotate="0"><mpath href="#rh1"/></animateMotion></circle><circle class="pk" r="0"><set attributeName="r" to="5" begin="3.1s"/><animateMotion dur="6.6s" begin="3.1s" repeatCount="indefinite" rotate="0"><mpath href="#rh1"/></animateMotion></circle><circle class="pk" r="0"><set attributeName="r" to="5" begin="5.3s"/><animateMotion dur="6.6s" begin="5.3s" repeatCount="indefinite" rotate="0"><mpath href="#rh1"/></animateMotion></circle><circle class="pk" r="0"><set attributeName="r" to="5" begin="1.8s"/><animateMotion dur="6.6s" begin="1.8s" repeatCount="indefinite" rotate="0"><mpath href="#rh2"/></animateMotion></circle><circle class="pk" r="0"><set attributeName="r" to="5" begin="4.0s"/><animateMotion dur="6.6s" begin="4.0s" repeatCount="indefinite" rotate="0"><mpath href="#rh2"/></animateMotion></circle><circle class="pk" r="0"><set attributeName="r" to="5" begin="6.2s"/><animateMotion dur="6.6s" begin="6.2s" repeatCount="indefinite" rotate="0"><mpath href="#rh2"/></animateMotion></circle></g><g class="nos"><g class="no fonte" tabindex="0" role="button" data-info="Fontes: leads de CRMs, bancos Azure SQL, APIs e arquivos CSV que já integrei em pipelines." aria-label="CRMs: Fontes: leads de CRMs, bancos Azure SQL, APIs e arquivos CSV que já integrei em pipelines."><rect x="0" y="30" width="140" height="50" rx="6"/><text class="n-tit" x="70.0" y="61.0" text-anchor="middle">CRMs</text></g><g class="no fonte" tabindex="0" role="button" data-info="Fontes: leads de CRMs, bancos Azure SQL, APIs e arquivos CSV que já integrei em pipelines." aria-label="Azure SQL: Fontes: leads de CRMs, bancos Azure SQL, APIs e arquivos CSV que já integrei em pipelines."><rect x="0" y="125" width="140" height="50" rx="6"/><text class="n-tit" x="70.0" y="156.0" text-anchor="middle">Azure SQL</text></g><g class="no fonte" tabindex="0" role="button" data-info="Fontes: leads de CRMs, bancos Azure SQL, APIs e arquivos CSV que já integrei em pipelines." aria-label="APIs e CSVs: Fontes: leads de CRMs, bancos Azure SQL, APIs e arquivos CSV que já integrei em pipelines."><rect x="0" y="220" width="140" height="50" rx="6"/><text class="n-tit" x="70.0" y="251.0" text-anchor="middle">APIs e CSVs</text></g><g class="no neutro" tabindex="0" role="button" data-info="Ingestão: pipelines no Azure Data Factory e Auto Loader no Databricks trazem o dado para o lake, com orquestração no Airflow." aria-label="Ingestão: Ingestão: pipelines no Azure Data Factory e Auto Loader no Databricks trazem o dado para o lake, com orquestração no Airflow."><rect x="180" y="102.0" width="140" height="96" rx="6"/><text class="n-tit" x="250.0" y="148.0" text-anchor="middle">Ingestão</text><text class="n-sub" x="250.0" y="166.0" text-anchor="middle">ADF e Auto Loader</text></g><g class="no bronze" tabindex="0" role="button" data-info="Bronze: o dado bruto em Delta Lake, com a data de ingestão, pronto para ser reprocessado quando preciso." aria-label="Bronze: Bronze: o dado bruto em Delta Lake, com a data de ingestão, pronto para ser reprocessado quando preciso."><rect x="360" y="102.0" width="140" height="96" rx="6"/><text class="n-tit" x="430.0" y="148.0" text-anchor="middle">Bronze</text><text class="n-sub" x="430.0" y="166.0" text-anchor="middle">dado como chegou</text></g><g class="no silver" tabindex="0" role="button" data-info="Silver: limpeza, padronização e regras de negócio em PySpark, SQL e dbt, com testes de qualidade." aria-label="Silver: Silver: limpeza, padronização e regras de negócio em PySpark, SQL e dbt, com testes de qualidade."><rect x="540" y="102.0" width="140" height="96" rx="6"/><text class="n-tit" x="610.0" y="148.0" text-anchor="middle">Silver</text><text class="n-sub" x="610.0" y="166.0" text-anchor="middle">PySpark e dbt</text></g><g class="no gold" tabindex="0" role="button" data-info="Gold: modelos dimensionais e data marts prontos para o negócio, com data contracts." aria-label="Gold: Gold: modelos dimensionais e data marts prontos para o negócio, com data contracts."><rect x="720" y="102.0" width="140" height="96" rx="6"/><text class="n-tit" x="790.0" y="148.0" text-anchor="middle">Gold</text><text class="n-sub" x="790.0" y="166.0" text-anchor="middle">data marts</text></g><g class="no escuro" tabindex="0" role="button" data-info="Consumo: os indicadores que as áreas de negócio acompanham todos os dias no Power BI." aria-label="Power BI: Consumo: os indicadores que as áreas de negócio acompanham todos os dias no Power BI."><rect x="900" y="102.0" width="140" height="96" rx="6"/><text class="n-tit" x="970.0" y="148.0" text-anchor="middle">Power BI</text><text class="n-sub" x="970.0" y="166.0" text-anchor="middle">dashboards</text></g></g></svg>
+      <svg class="pipe pipe-v" viewBox="0 0 360 760" role="group" aria-label="Diagrama do caminho do dado: fontes, ingestão, Bronze, Silver, Gold e Power BI"><defs><path id="rv0" d="M54.0,46 C54.0,76 180,82 180,112 L180,645.0"/><path id="rv1" d="M180.0,46 C180.0,76 180,82 180,112 L180,645.0"/><path id="rv2" d="M306.0,46 C306.0,76 180,82 180,112 L180,645.0"/></defs><g class="linhas"><path class="li" d="M54.0,46 C54.0,76 180,82 180,112"/><path class="li" d="M180.0,46 C180.0,76 180,82 180,112"/><path class="li" d="M306.0,46 C306.0,76 180,82 180,112"/><path class="li" d="M180,112 L180,608"/></g><g class="pacotes" aria-hidden="true"><circle class="pk" r="0"><set attributeName="r" to="5" begin="0.0s"/><animateMotion dur="6.6s" begin="0.0s" repeatCount="indefinite" rotate="0"><mpath href="#rv0"/></animateMotion></circle><circle class="pk" r="0"><set attributeName="r" to="5" begin="2.2s"/><animateMotion dur="6.6s" begin="2.2s" repeatCount="indefinite" rotate="0"><mpath href="#rv0"/></animateMotion></circle><circle class="pk" r="0"><set attributeName="r" to="5" begin="4.4s"/><animateMotion dur="6.6s" begin="4.4s" repeatCount="indefinite" rotate="0"><mpath href="#rv0"/></animateMotion></circle><circle class="pk" r="0"><set attributeName="r" to="5" begin="0.9s"/><animateMotion dur="6.6s" begin="0.9s" repeatCount="indefinite" rotate="0"><mpath href="#rv1"/></animateMotion></circle><circle class="pk" r="0"><set attributeName="r" to="5" begin="3.1s"/><animateMotion dur="6.6s" begin="3.1s" repeatCount="indefinite" rotate="0"><mpath href="#rv1"/></animateMotion></circle><circle class="pk" r="0"><set attributeName="r" to="5" begin="5.3s"/><animateMotion dur="6.6s" begin="5.3s" repeatCount="indefinite" rotate="0"><mpath href="#rv1"/></animateMotion></circle><circle class="pk" r="0"><set attributeName="r" to="5" begin="1.8s"/><animateMotion dur="6.6s" begin="1.8s" repeatCount="indefinite" rotate="0"><mpath href="#rv2"/></animateMotion></circle><circle class="pk" r="0"><set attributeName="r" to="5" begin="4.0s"/><animateMotion dur="6.6s" begin="4.0s" repeatCount="indefinite" rotate="0"><mpath href="#rv2"/></animateMotion></circle><circle class="pk" r="0"><set attributeName="r" to="5" begin="6.2s"/><animateMotion dur="6.6s" begin="6.2s" repeatCount="indefinite" rotate="0"><mpath href="#rv2"/></animateMotion></circle></g><g class="nos"><g class="no fonte" tabindex="0" role="button" data-info="Fontes: leads de CRMs, bancos Azure SQL, APIs e arquivos CSV que já integrei em pipelines." aria-label="CRMs: Fontes: leads de CRMs, bancos Azure SQL, APIs e arquivos CSV que já integrei em pipelines."><rect x="0" y="0" width="108" height="46" rx="6"/><text class="n-tit" x="54.0" y="29.0" text-anchor="middle">CRMs</text></g><g class="no fonte" tabindex="0" role="button" data-info="Fontes: leads de CRMs, bancos Azure SQL, APIs e arquivos CSV que já integrei em pipelines." aria-label="Azure SQL: Fontes: leads de CRMs, bancos Azure SQL, APIs e arquivos CSV que já integrei em pipelines."><rect x="126" y="0" width="108" height="46" rx="6"/><text class="n-tit" x="180.0" y="29.0" text-anchor="middle">Azure SQL</text></g><g class="no fonte" tabindex="0" role="button" data-info="Fontes: leads de CRMs, bancos Azure SQL, APIs e arquivos CSV que já integrei em pipelines." aria-label="APIs e CSVs: Fontes: leads de CRMs, bancos Azure SQL, APIs e arquivos CSV que já integrei em pipelines."><rect x="252" y="0" width="108" height="46" rx="6"/><text class="n-tit" x="306.0" y="29.0" text-anchor="middle">APIs e CSVs</text></g><g class="no neutro" tabindex="0" role="button" data-info="Ingestão: pipelines no Azure Data Factory e Auto Loader no Databricks trazem o dado para o lake, com orquestração no Airflow." aria-label="Ingestão: Ingestão: pipelines no Azure Data Factory e Auto Loader no Databricks trazem o dado para o lake, com orquestração no Airflow."><rect x="65.0" y="112" width="230" height="74" rx="6"/><text class="n-tit" x="180.0" y="147.0" text-anchor="middle">Ingestão</text><text class="n-sub" x="180.0" y="165.0" text-anchor="middle">ADF e Auto Loader</text></g><g class="no bronze" tabindex="0" role="button" data-info="Bronze: o dado bruto em Delta Lake, com a data de ingestão, pronto para ser reprocessado quando preciso." aria-label="Bronze: Bronze: o dado bruto em Delta Lake, com a data de ingestão, pronto para ser reprocessado quando preciso."><rect x="65.0" y="236" width="230" height="74" rx="6"/><text class="n-tit" x="180.0" y="271.0" text-anchor="middle">Bronze</text><text class="n-sub" x="180.0" y="289.0" text-anchor="middle">dado como chegou</text></g><g class="no silver" tabindex="0" role="button" data-info="Silver: limpeza, padronização e regras de negócio em PySpark, SQL e dbt, com testes de qualidade." aria-label="Silver: Silver: limpeza, padronização e regras de negócio em PySpark, SQL e dbt, com testes de qualidade."><rect x="65.0" y="360" width="230" height="74" rx="6"/><text class="n-tit" x="180.0" y="395.0" text-anchor="middle">Silver</text><text class="n-sub" x="180.0" y="413.0" text-anchor="middle">PySpark e dbt</text></g><g class="no gold" tabindex="0" role="button" data-info="Gold: modelos dimensionais e data marts prontos para o negócio, com data contracts." aria-label="Gold: Gold: modelos dimensionais e data marts prontos para o negócio, com data contracts."><rect x="65.0" y="484" width="230" height="74" rx="6"/><text class="n-tit" x="180.0" y="519.0" text-anchor="middle">Gold</text><text class="n-sub" x="180.0" y="537.0" text-anchor="middle">data marts</text></g><g class="no escuro" tabindex="0" role="button" data-info="Consumo: os indicadores que as áreas de negócio acompanham todos os dias no Power BI." aria-label="Power BI: Consumo: os indicadores que as áreas de negócio acompanham todos os dias no Power BI."><rect x="65.0" y="608" width="230" height="74" rx="6"/><text class="n-tit" x="180.0" y="643.0" text-anchor="middle">Power BI</text><text class="n-sub" x="180.0" y="661.0" text-anchor="middle">dashboards</text></g></g></svg>
+      <p class="legenda" id="legenda" aria-live="polite">Esse é o caminho que o dado faz nos pipelines que eu construo e mantenho. Passe o mouse ou toque em cada etapa.</p>
     </div>
 
     <section id="sobre" class="sobre">
+      <h2>Sobre</h2>
       <div>
-        <h2>Sobre</h2>
-        <p>
-          Hoje cuido do data mart de marketing digital da Cyrela, pela Oliver, com Databricks, dbt e
-          Airflow. Antes, sustentei produtos de dados da área comercial na Ambev Tech.
-        </p>
-        <p>
-          Venho das Ciências Biológicas (USP/ESALQ) e migrei para dados passando por BI. Dessa
-          trajetória trouxe o hábito de entender o problema antes de construir a solução.
-        </p>
-      </div>
-      <div class="ferramentas">
-        <h3>Ferramentas com que trabalho</h3>
-        <ul>
-          <li>Databricks</li>
-          <li>Python</li>
-          <li>SQL</li>
-          <li>PySpark</li>
-          <li>dbt</li>
-          <li>Apache Airflow</li>
-          <li>Delta Lake</li>
-          <li>Azure Data Factory</li>
-          <li>ADLS Gen2</li>
-          <li>Unity Catalog</li>
-          <li>Power BI</li>
-          <li>Git</li>
-        </ul>
+        <p>Hoje cuido do data mart de marketing digital da Cyrela, pela Oliver. Antes, sustentei produtos de dados da área comercial na Ambev Tech.</p>
+        <p>Venho das Ciências Biológicas (USP/ESALQ) e migrei para dados passando por BI. Trouxe de lá o hábito de entender o problema antes de construir a solução.</p>
       </div>
     </section>
 
     <section id="projetos" class="projetos">
-      <div class="wrap" style="padding:0">
-        <h2>Projetos</h2>
+      <h2>Projetos</h2>
 
-        <article class="destaque">
-          <div>
-            <p class="contexto">Programa de formação em Dados e IA, em equipe de 5, com dados simulados</p>
-            <h3>Adventure Works: plataforma de dados e IA em Lakehouse</h3>
-            <p>
-              Uma plataforma end-to-end na Azure para uma empresa fictícia com 5 áreas de negócio:
-              ingestão no Data Factory, arquitetura Medallion no Databricks, modelo dimensional,
-              painéis em Power BI, monitoramento de qualidade de dados, previsão de receita com SARIMAX
-              e consultas em linguagem natural com Databricks Genie.
-            </p>
-            <p>
-              Minha parte foi a ingestão (Data Factory e Auto Loader), as transformações da camada
-              Silver e o modelo de Lifetime Value com Random Forest.
-            </p>
-            <p class="stack"><b>Stack:</b> Azure Data Factory, ADLS Gen2, Databricks, PySpark, Delta Lake, Unity Catalog, MLflow, Power BI</p>
-            <a class="repo" href="https://github.com/gabrielhdsc/ADW_Databricks" target="_blank" rel="noopener">Abrir repositório no GitHub</a>
-          </div>
-          <div class="galeria">
-            <figure class="grande">
-              <a class="zoom" href="img/painel-vendas.jpg" target="_blank" rel="noopener" aria-label="Abrir imagem em tamanho real"><img src="img/painel-vendas.jpg" width="1185" height="666" loading="lazy"
-                   alt="Painel de vendas em Power BI com receita, custo, lucro e volume, vendas por data e por categoria de produto."></a>
-              <figcaption>Painel de vendas em Power BI, alimentado pela camada Gold.</figcaption>
-            </figure>
-            <figure class="grande">
-              <a class="zoom" href="img/pipeline-adf.jpg" target="_blank" rel="noopener" aria-label="Abrir imagem em tamanho real"><img src="img/pipeline-adf.jpg" width="1042" height="293" loading="lazy"
-                   alt="Pipeline mestre no Azure Data Factory que registra início, executa os pipelines de schema e o job do Databricks e registra sucesso ou falha."></a>
-              <figcaption>Pipeline mestre no Data Factory, com log de sucesso e falha.</figcaption>
-            </figure>
-            <figure class="grande">
-              <a class="zoom" href="img/painel-qualidade.jpg" target="_blank" rel="noopener" aria-label="Abrir imagem em tamanho real"><img src="img/painel-qualidade.jpg" width="1100" height="615" loading="lazy"
-                   alt="Painel de qualidade de dados com linhas reprovadas por tabela, tipo de checagem e linhas processadas por tabela."></a>
-              <figcaption>Painel de qualidade: linhas reprovadas por tabela e tipo de checagem.</figcaption>
-            </figure>
-          </div>
-        </article>
-
-        <div class="dupla">
-          <article class="projeto">
-            <p class="contexto">Orquestração, foco na camada Silver</p>
-            <h3>Data Lakehouse com Apache Airflow</h3>
-            <p>
-              Pipeline orquestrado por Airflow (CeleryExecutor) que ingere dados de e-commerce e os
-              organiza nas camadas Landing, Bronze, Silver e Gold, até um modelo Star Schema pronto
-              para consultas analíticas.
-            </p>
-            <p class="stack"><b>Stack:</b> Python, Apache Airflow, PostgreSQL, Docker, Pandas, PyArrow e Parquet</p>
-            <a class="repo" href="https://github.com/gabrielhdsc/ApacheAirflow_Ingestion" target="_blank" rel="noopener">Abrir repositório no GitHub</a>
-          </article>
-
-          <article class="projeto">
-            <p class="contexto">Ingestão resiliente, foco na camada Bronze</p>
-            <h3>Ingestão no Databricks com Auto Loader</h3>
-            <p>
-              Pipeline Bronze, Silver e Gold implantado com Databricks Asset Bundles. O Auto Loader roda
-              em modo <em>rescue</em> para absorver mudanças de schema na origem sem quebrar a ingestão,
-              tudo sobre o Unity Catalog.
-            </p>
-            <p class="stack"><b>Stack:</b> Databricks, PySpark, Delta Lake, Unity Catalog, Databricks Asset Bundles</p>
-            <a class="repo" href="https://github.com/gabrielhdsc/Databricks_Ingestion_Pipeline" target="_blank" rel="noopener">Abrir repositório no GitHub</a>
-          </article>
+      <details class="proj">
+        <summary>
+          <span class="camada" style="--c: var(--gold)"><i></i>Gold</span>
+          <h3>Adventure Works: plataforma de dados e IA em Lakehouse</h3>
+          <span class="resumo">Lakehouse end-to-end na Azure, do Data Factory ao Power BI, em equipe de 5.</span>
+          <span class="sinal" aria-hidden="true"></span>
+        </summary>
+        <div class="detalhe">
+          <p>Projeto do programa de formação em Dados e IA, com dados simulados de uma empresa fictícia com 5 áreas de negócio: ingestão no Data Factory, arquitetura Medallion no Databricks, modelo dimensional, painéis em Power BI, monitoramento de qualidade de dados, previsão de receita com SARIMAX e consultas em linguagem natural com Databricks Genie.</p>
+          <p>Minha parte foi a ingestão (Data Factory e Auto Loader), as transformações da camada Silver e o modelo de Lifetime Value com Random Forest.</p>
+          <p class="stack"><b>Stack:</b> Azure Data Factory, ADLS Gen2, Databricks, PySpark, Delta Lake, Unity Catalog, MLflow, Power BI</p>
+          <a class="repo" href="https://github.com/gabrielhdsc/ADW_Databricks" target="_blank" rel="noopener">Abrir repositório no GitHub</a>
         </div>
+      </details>
 
-        <div class="ia">
-          <h3>IA aplicada</h3>
-          <ul class="ia-lista">
-            <li>
-              <a class="repo" href="https://github.com/gabrielhdsc/AI-Agent_Project" target="_blank" rel="noopener">Atendimento multiagente para pet shop</a>
-              <div>
-                <p>
-                  Sistema com CrewAI e Azure OpenAI (GPT-4o) que classifica a intenção do cliente,
-                  consulta um catálogo de produtos e automatiza mensagens de follow-up e pós-venda,
-                  com interface de chat em Gradio.
-                </p>
-                <p class="stack"><b>Stack:</b> CrewAI, Azure OpenAI, Gradio, Python</p>
-              </div>
-            </li>
-            <li>
-              <a class="repo" href="https://github.com/gabrielhdsc/ML_Computer_Vision" target="_blank" rel="noopener">Reconhecimento de cartas com YOLO</a>
-              <div>
-                <p>
-                  Detecção em tempo real das 52 cartas de um baralho pela webcam com Ultralytics YOLO,
-                  com anotação própria de parte das imagens de treino, e evolução para um assistente de
-                  Blackjack apoiado em simulações de Monte Carlo.
-                </p>
-                <p class="stack"><b>Stack:</b> Python, YOLO (Ultralytics), OpenCV</p>
-              </div>
-            </li>
-          </ul>
+      <details class="proj">
+        <summary>
+          <span class="camada" style="--c: var(--silver)"><i></i>Silver</span>
+          <h3>Data Lakehouse com Apache Airflow</h3>
+          <span class="resumo">Pipeline orquestrado por Airflow, das camadas Landing à Gold, até um Star Schema.</span>
+          <span class="sinal" aria-hidden="true"></span>
+        </summary>
+        <div class="detalhe">
+          <p>Pipeline orquestrado por Airflow (CeleryExecutor) que ingere dados de e-commerce e os organiza nas camadas Landing, Bronze, Silver e Gold, até um modelo dimensional Star Schema pronto para consultas analíticas.</p>
+          <p class="stack"><b>Stack:</b> Python, Apache Airflow, PostgreSQL, Docker, Pandas, PyArrow e Parquet</p>
+          <a class="repo" href="https://github.com/gabrielhdsc/ApacheAirflow_Ingestion" target="_blank" rel="noopener">Abrir repositório no GitHub</a>
         </div>
-      </div>
+      </details>
+
+      <details class="proj">
+        <summary>
+          <span class="camada" style="--c: var(--bronze)"><i></i>Bronze</span>
+          <h3>Ingestão no Databricks com Auto Loader</h3>
+          <span class="resumo">Ingestão que absorve mudanças de schema na origem sem quebrar.</span>
+          <span class="sinal" aria-hidden="true"></span>
+        </summary>
+        <div class="detalhe">
+          <p>Pipeline Bronze, Silver e Gold implantado com Databricks Asset Bundles. O Auto Loader roda em modo <em>rescue</em> para absorver mudanças de schema na origem sem quebrar a ingestão, tudo sobre o Unity Catalog.</p>
+          <p class="stack"><b>Stack:</b> Databricks, PySpark, Delta Lake, Unity Catalog, Databricks Asset Bundles</p>
+          <a class="repo" href="https://github.com/gabrielhdsc/Databricks_Ingestion_Pipeline" target="_blank" rel="noopener">Abrir repositório no GitHub</a>
+        </div>
+      </details>
+
+      <p class="grupo">IA aplicada</p>
+
+      <details class="proj">
+        <summary>
+          <span class="camada"><i></i>Agentes</span>
+          <h3>Atendimento multiagente para pet shop</h3>
+          <span class="resumo">Agentes com CrewAI e GPT-4o que atendem, consultam o catálogo e fazem o pós-venda.</span>
+          <span class="sinal" aria-hidden="true"></span>
+        </summary>
+        <div class="detalhe">
+          <p>Sistema com CrewAI e Azure OpenAI (GPT-4o) que classifica a intenção do cliente, consulta um catálogo de produtos e automatiza mensagens de follow-up e pós-venda, com interface de chat em Gradio.</p>
+          <p class="stack"><b>Stack:</b> CrewAI, Azure OpenAI, Gradio, Python</p>
+          <a class="repo" href="https://github.com/gabrielhdsc/AI-Agent_Project" target="_blank" rel="noopener">Abrir repositório no GitHub</a>
+        </div>
+      </details>
+
+      <details class="proj">
+        <summary>
+          <span class="camada"><i></i>Visão</span>
+          <h3>Reconhecimento de cartas com YOLO</h3>
+          <span class="resumo">Detecção das 52 cartas do baralho em tempo real pela webcam.</span>
+          <span class="sinal" aria-hidden="true"></span>
+        </summary>
+        <div class="detalhe">
+          <p>Detecção em tempo real com Ultralytics YOLO, com anotação própria de parte das imagens de treino, e evolução para um assistente de Blackjack apoiado em simulações de Monte Carlo.</p>
+          <p class="stack"><b>Stack:</b> Python, YOLO (Ultralytics), OpenCV</p>
+          <a class="repo" href="https://github.com/gabrielhdsc/ML_Computer_Vision" target="_blank" rel="noopener">Abrir repositório no GitHub</a>
+        </div>
+      </details>
     </section>
 
     <section id="trajetoria" class="trajetoria">
@@ -404,11 +384,7 @@
           <div>
             <h3>Engenheiro de Dados Jr</h3>
             <p class="org">Oliver, alocado na Cyrela</p>
-            <p>
-              Responsável pelo data mart de e-Business, que mede o impacto do marketing digital nas
-              vendas. Corrigi a lógica que vinculava leads a vendas e deixava leads elegíveis de fora:
-              as vendas atribuídas à influência do marketing subiram 4,4%.
-            </p>
+            <p>Data mart de e-Business. Corrigi a lógica que vinculava leads a vendas, e as vendas atribuídas à influência do marketing subiram 4,4%.</p>
           </div>
         </li>
         <li>
@@ -416,11 +392,7 @@
           <div>
             <h3>Assistant Data Engineer</h3>
             <p class="org">Programmers, alocado na Ambev Tech</p>
-            <p>
-              Sustentação de 5+ produtos de dados da força de vendas, com DAGs no Airflow e regras da
-              camada Gold no Databricks. Por iniciativa própria, reduzi o débito técnico de 2 produtos,
-              deixando os dashboards mais rápidos.
-            </p>
+            <p>Sustentação de 5+ produtos de dados da força de vendas e redução de débito técnico em 2 deles.</p>
           </div>
         </li>
         <li>
@@ -428,7 +400,7 @@
           <div>
             <h3>Data Engineering Intern</h3>
             <p class="org">Programmers, programa de formação em Dados e IA</p>
-            <p>Plataforma Lakehouse end-to-end na Azure, o projeto Adventure Works acima.</p>
+            <p>A plataforma Adventure Works, primeiro projeto da lista acima.</p>
           </div>
         </li>
         <li>
@@ -436,10 +408,7 @@
           <div>
             <h3>Estagiário de Business Intelligence</h3>
             <p class="org">Grupo São Martinho</p>
-            <p>
-              Modelagem dimensional e painéis em Power BI para o planejamento agrícola, integrando
-              3 sistemas. Projeto base do meu TCC.
-            </p>
+            <p>Modelagem dimensional e Power BI para o planejamento agrícola. Base do meu TCC.</p>
           </div>
         </li>
         <li>
@@ -447,18 +416,17 @@
           <div>
             <h3>Estagiário de Pesquisa</h3>
             <p class="org">University of Nebraska–Lincoln, Estados Unidos</p>
-            <p>
-              Projeto experimental próprio no Insect Field Ecology Lab, do desenho à análise dos dados,
-              apresentado na Entomological Society of America.
-            </p>
+            <p>Projeto experimental próprio, apresentado na Entomological Society of America.</p>
           </div>
         </li>
       </ol>
     </section>
 
     <section id="contato" class="contato">
-      <h2>Contato</h2>
-      <p>O jeito mais rápido de falar comigo é pelo LinkedIn.</p>
+      <div>
+        <h2>Contato</h2>
+        <p>O jeito mais rápido de falar comigo é pelo LinkedIn.</p>
+      </div>
       <a class="botao" href="https://www.linkedin.com/in/gabriel-hds-costa/" target="_blank" rel="noopener">Mandar mensagem no LinkedIn</a>
     </section>
   </main>
@@ -467,6 +435,32 @@
 <footer>
   <div class="wrap">Gabriel Costa, engenheiro de dados. Campinas e região, SP.</div>
 </footer>
+
+<script>
+  // Legenda do diagrama: mostra o que acontece em cada etapa ao passar o mouse, focar ou tocar.
+  (function(){
+    var legenda = document.getElementById('legenda');
+    var padrao = legenda.textContent;
+    var nos = document.querySelectorAll('.pipe .no');
+    function mostra(no){
+      nos.forEach(function(n){ n.classList.toggle('ativo', n === no); });
+      legenda.textContent = no ? no.getAttribute('data-info') : padrao;
+    }
+    nos.forEach(function(no){
+      no.addEventListener('mouseenter', function(){ mostra(no); });
+      no.addEventListener('focus', function(){ mostra(no); });
+      no.addEventListener('click', function(){ mostra(no); });
+      no.addEventListener('keydown', function(e){ if(e.key === 'Enter' || e.key === ' '){ e.preventDefault(); mostra(no); } });
+    });
+    document.querySelectorAll('.pipe').forEach(function(svg){
+      svg.addEventListener('mouseleave', function(){ mostra(null); });
+    });
+    // Quem prefere menos movimento recebe o diagrama parado.
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches){
+      document.querySelectorAll('.pipe').forEach(function(svg){ if (svg.pauseAnimations) svg.pauseAnimations(); });
+    }
+  })();
+</script>
 
 </body>
 </html>
