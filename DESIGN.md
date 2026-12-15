@@ -23,7 +23,7 @@ Lendo isto como: portfólio pessoal de engenheiro de dados para recrutadores e g
 
 ## 4. Cor
 ```design-tokens
-fonts: Big Shoulders Display (só no nome), Bricolage Grotesque, IBM Plex Sans
+fonts: Bricolage Grotesque (nome e títulos), IBM Plex Sans
 colors: #F2F4F1, #15211B, #46564E, #C9D2CC, #1F5C4A, #C2932A, #8A959D, #9A5A2D
 radii: 4px
 ```
@@ -35,7 +35,7 @@ radii: 4px
 - `--gold #C2932A`, `--silver #8A959D`, `--bronze #9A5A2D`: pontos de dado bruto no fluxo, linha de tendência do painel e marca de camada dos projetos.
 
 ## 5. Tipografia
-- Nome: Big Shoulders Display 800 (condensada), clamp(64px, 10vw, 132px), entrelinha 0.88. Sem o nome no topo da página: ele aparece só no hero.
+- Nome: Bricolage Grotesque 800 (mesma família dos títulos), opsz 96, clamp(54px, 8.2vw, 108px), entrelinha 0.92, tracking -0.035em. Sem o nome no topo da página: ele aparece só no hero.
 - Títulos: Bricolage Grotesque 700 (h2 30–39px, h3 21–31px).
 - Texto: IBM Plex Sans 400/600, 17px (16px no mobile), entrelinha 1.6, medida 64ch.
 
@@ -74,3 +74,8 @@ radii: 4px
 - Contexto: o dono do site gostou da animação, mas a arquitetura Medallion já aparece nos projetos.
 - Decisão: fluxo sem nomes (dados entram num sistema grande e saem para um painel); nome em Big Shoulders Display; nome removido do topo.
 - Não faça: voltar a pôr rótulos de ferramentas ou etapas no fluxo.
+
+### 2026-12-14 — Nome na mesma família da página
+- Contexto: Archivo larga e Big Shoulders condensada destoavam do resto do texto, na opinião do dono do site.
+- Decisão: o nome usa Bricolage Grotesque 800, a mesma família dos títulos.
+- Não faça: trocar o nome para uma fonte de outra família sem ele pedir.

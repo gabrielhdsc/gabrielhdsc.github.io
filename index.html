@@ -19,7 +19,7 @@
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@800&family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
 
 <style>
   /* Tokens: ver DESIGN.md */
@@ -33,7 +33,7 @@
     --silver: #8A959D;
     --bronze: #9A5A2D;
 
-    --fonte-nome:   'Big Shoulders Display', 'Bricolage Grotesque', sans-serif;
+    --fonte-nome:   'Bricolage Grotesque', 'IBM Plex Sans', sans-serif;
     --fonte-titulo: 'Bricolage Grotesque', 'IBM Plex Sans', sans-serif;
     --fonte-texto:  'IBM Plex Sans', system-ui, sans-serif;
 
@@ -85,10 +85,11 @@
   }
   .hero h1{
     font-family: var(--fonte-nome);
-    font-size: clamp(64px, 10vw, 132px);
+    font-size: clamp(54px, 8.2vw, 108px);
     font-weight: 800;
-    line-height: 0.88;
-    letter-spacing: 0;
+    font-variation-settings: "opsz" 96;
+    line-height: 0.92;
+    letter-spacing: -0.035em;
   }
   .cargo{
     font-family: var(--fonte-titulo);
